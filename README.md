@@ -29,7 +29,6 @@ Get the latest version from **[Releases](../../releases/latest)**:
 | File | What it is |
 |---|---|
 | `LibraryGenerator_Setup.exe` | The installer: desktop shortcut, Start menu entry and uninstaller. No admin rights needed. |
-| `LibraryGenerator_portable.zip` | The same program without installation: unzip anywhere and run `LibraryGenerator.exe`. |
 | `Library_Generator_User_Guide.pdf` | User guide (English). |
 | `Library_Generator_Kullanim_Kilavuzu.pdf` | Kullanım kılavuzu (Türkçe). |
 | `SHA256SUMS.txt` | Checksums: `Get-FileHash <file>` must print the same value. |
