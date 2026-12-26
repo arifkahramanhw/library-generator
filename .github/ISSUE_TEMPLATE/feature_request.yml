@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea that would make the program more useful
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What you would like the program to do, and the work it would save.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Example part numbers
+      description: Parts where this would help, if any.

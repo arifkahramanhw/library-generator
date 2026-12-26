@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Library Generator version
+      description: Shown on the Settings page, under Version.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: mpn
+    attributes:
+      label: Part number
+      description: The manufacturer part number you searched, if the problem is about one part.
+      placeholder: "TPS62130RGTR"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what the program did instead.
+    validations:
+      required: true
+  - type: input
+    id: altium
+    attributes:
+      label: Altium Designer version
+      description: Only if the problem is about Altium (adding to a project library, IntLib).
+      placeholder: "25.4.2"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot or message
+      description: A screenshot or the message the program showed. Please leave out API keys and file paths you do not want to share.
