@@ -86,6 +86,7 @@ Requirements: Windows 10/11 (64-bit), about 1.5 GB free disk. **Altium Designer*
 
 ## Documentation
 
+* **How it is built:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, design decisions, 3D checks and testing.
 * **User guide:** `Library_Generator_User_Guide.pdf` (English) and `Library_Generator_Kullanim_Kilavuzu.pdf` (Türkçe) are in each [release](../../releases/latest).
 * **Problems and questions:** [Issues](../../issues).
 
