@@ -1,0 +1,31 @@
+Library Generator - Freeware Licence
+
+Copyright (c) 2026 Arif Kahraman. All rights reserved.
+
+This licence applies to Library Generator version 1.1.0 and later, as published at
+https://github.com/arifkahramanhw/library-generator/releases. Version 1.0.0 was published under the MIT License, and copies of
+1.0.0 keep that licence.
+
+1. Use. You may install and use the program free of charge, for personal and commercial work, on any number of computers.
+   The libraries, symbols, footprints and models you make with it are yours.
+
+2. Sharing. You may pass on the unmodified installer or portable zip exactly as published, free of charge, with this licence.
+   You may not sell the program, offer it as part of a paid product or service, or publish modified copies.
+
+3. Source code. The source code is not published. Except as allowed by law or by the licence of a third-party component
+   (point 4), you may not decompile, disassemble or reverse engineer the program.
+
+4. Third-party components. The program contains open-source components, each under its own licence (THIRD_PARTY_NOTICES.txt,
+   installed with the program). Nothing in this licence limits your rights under those licences. In particular, the Qt for
+   Python (PySide6) and Open CASCADE libraries are used under the GNU LGPL as separate, unmodified files: you may replace them
+   with your own build of the same version, and you may reverse engineer the program to the extent needed to debug such a
+   replacement.
+
+5. Data of others. Distributor data, datasheets, EasyEDA/LCSC parts, KiCad libraries and files from CAD sites that the program
+   downloads at your request are not part of the program and remain under their owners' terms, which each built part records.
+
+6. No warranty. The program is provided "as is", without warranty of any kind. Check every library it makes against the
+   manufacturer's datasheet before you use it in a design. In no event shall the author be liable for any claim, damages or
+   other liability arising from the use of the program or of the libraries it makes.
+
+Altium and Altium Designer are trademarks of Altium Limited. This program is not made, endorsed or supported by Altium.
