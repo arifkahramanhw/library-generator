@@ -1,5 +1,7 @@
 # Library Generator
 
+[![Latest release](https://img.shields.io/github/v/release/arifkahramanhw/library-generator?label=release)](../../releases/latest) [![Downloads](https://img.shields.io/github/downloads/arifkahramanhw/library-generator/total)](../../releases) ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6) ![Altium Designer](https://img.shields.io/badge/Altium%20Designer-25.4-A5915F)
+
 *Component libraries for Altium Designer, from a part number.* Altium and Altium Designer are trademarks of Altium Limited; this program is not made, endorsed or supported by Altium.
 
 A Windows desktop program that turns a **Manufacturer Part Number** into a reviewable Altium Designer library set: schematic symbol (`.SchLib`), PCB footprint (`.PcbLib`), 3D model and the integrated library Altium compiles (`.IntLib`).
@@ -21,6 +23,43 @@ A Windows desktop program that turns a **Manufacturer Part Number** into a revie
   * one request at a time per site, at least 1.5 s apart;
   * a site that answers 429 or a bot check is left alone for at least 30 minutes;
   * the program never disguises itself, rotates its IP address or bypasses a CAPTCHA.
+
+## What's new in 1.1.0
+
+* **Add to a project library:** the part goes straight into your project's own `.SchLib` and `.PcbLib`, checked in Altium or written without it. A library open in Altium is closed, updated and reopened by itself; every other component stays byte for byte, and backups are kept.
+* **Did you mean:** a part number that is not listed exactly gets the distributors' numbers that differ only in the packing ending; none is used by itself.
+* **Update notice:** the program tells you when a new version is out and installs it after checking its SHA-256.
+* **3D:** ball packages (WLCSP, BGA) get solder balls; EasyEDA model rotations follow EasyEDA's own sense.
+
+## How it works
+
+```mermaid
+flowchart LR
+    MPN[Part number] --> S[Search<br/>distributor APIs,<br/>EasyEDA/LCSC, KiCad]
+    S --> D[Maker datasheet<br/>pin table, package drawing]
+    D --> B[Build<br/>symbol, IPC-7351B footprint,<br/>3D model]
+    S --> B
+    B --> C[Checks<br/>pin-pad match, pin names,<br/>pad spacing, 3D placement]
+    C --> W[Native writer<br/>.SchLib / .PcbLib<br/>read back]
+    W --> A[Altium job<br/>.IntLib, project library]
+```
+
+1. **Search.** The part number goes to the distributor APIs (DigiKey, Mouser, Avnet, Nexar; each optional), EasyEDA/LCSC and the KiCad libraries. Only an exact match is used; a near number is offered, never taken.
+2. **Datasheet.** The maker's datasheet is downloaded and its pin table and package drawing are read, so pin names and dimensions come from the maker, not from a guess.
+3. **Build.** Symbol, footprint and 3D model come from the best source that agrees with the datasheet. When no source has a footprint, it is drawn from the IPC-7351B formulas and the package's own measurements; pad numbers always come from the maker.
+4. **Check.** Every part passes the same checks before it can be saved: every pin has a pad and every pad a pin, names are present, pads keep their spacing, and the 3D body sits on the footprint at the right height.
+5. **Write.** The program writes Altium's binary `.SchLib` / `.PcbLib` itself and reads every file back. Altium Designer, when installed, compiles the `.IntLib` and checks the project libraries through its scripting system.
+
+## Built with
+
+| Area | Technology |
+|---|---|
+| Application | Python 3.13, PySide6 (Qt 6, Qt WebEngine) |
+| Interface | React, TypeScript, Vite; English and Turkish |
+| 3D | Open CASCADE (STEP reading, placement and checks) |
+| Altium | own record writer and reader for Altium's binary `.SchLib` / `.PcbLib` (OLE compound files); DelphiScript jobs for `.IntLib` and project libraries |
+| Quality | about 1,300 automated tests, a golden set of about 40 parts replayed before each release, batch runs of 200+ real parts |
+| Packaging | PyInstaller, Inno Setup; update check with SHA-256 verification |
 
 ## Download
 
@@ -52,12 +91,11 @@ Requirements: Windows 10/11 (64-bit), about 1.5 GB free disk. **Altium Designer*
 
 ## Settings
 
-API keys (DigiKey, Mouser, Nexar, Farnell; all optional) are entered under **Settings → Providers**. They are kept in Windows Credential Manager, never in a file, a log or a backup.
+API keys (DigiKey, Mouser, Avnet, Nexar; all optional) are entered under **Settings → Providers**. They are kept in Windows Credential Manager, never in a file, a log or a backup.
 
 ## Licences and trademarks
 
 This repository holds the program's releases only; the source code is private.
-
 
 * Library Generator 1.1.0 and later: free to use under its [freeware licence](LICENSE); the source code is private. Version 1.0.0 was published under the MIT License.
 * Open-source parts shipped with the program and their licences: `THIRD_PARTY_NOTICES.txt` in the program folder.
