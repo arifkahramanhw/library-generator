@@ -24,6 +24,13 @@ A Windows desktop program that turns a **Manufacturer Part Number** into a revie
   * a site that answers 429 or a bot check is left alone for at least 30 minutes;
   * the program never disguises itself, rotates its IP address or bypasses a CAPTCHA.
 
+## What's new in 1.1.1
+
+* **Parameters on every part:** Manufacturer, Supplier 1, Supplier Part Number 1, Package / Case and Category, from the distributors' own listings of the exact part number.
+* **Part numbers sold by several makers** (KBP206G, BC547B): the listing of another maker that the distributors also name for that number can provide the CAD data.
+* **3D:** a surface-mount model that its source places slightly into the board is set on the board.
+* **Faster add to a project library**, with two backups kept per library.
+
 ## What's new in 1.1.0
 
 * **Add to a project library:** the part goes straight into your project's own `.SchLib` and `.PcbLib`, checked in Altium or written without it. A library open in Altium is closed, updated and reopened by itself; every other component stays byte for byte, and backups are kept.
